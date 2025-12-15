@@ -1,65 +1,93 @@
-import Image from "next/image";
+// Path: app/page.tsx
 
-export default function Home() {
+"use client";
+import Image from 'next/image';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux/store'; // Assuming this path is correct
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Loader2, ShoppingBag } from 'lucide-react';
+
+export default function HomePage() {
+  const router = useRouter();
+  // Get the necessary state from Redux
+  const { isAuthenticated, isLoading } = useSelector((state: RootState) => state.auth);
+
+  useEffect(() => {
+    // 1. If we are done loading AND the user is authenticated, redirect to the shop
+    if (!isLoading && isAuthenticated) {
+      router.replace('/shop');
+    }
+    // Note: We intentionally do NOT dispatch getMe() here. 
+    // The session should be initialized by a component higher up (like AuthSessionInitializer/Layout).
+    // We only react to the existing state.
+  }, [isAuthenticated, isLoading, router]);
+
+  // 2. Show a loading state while authentication is being checked (on initial load/refresh)
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-3 text-lg text-muted-foreground">Checking session...</p>
+      </div>
+    );
+  }
+  
+  // 3. If loading is complete and user is authenticated, return null 
+  //    (The useEffect hook above will handle the redirect, preventing flicker)
+  if (isAuthenticated) {
+      return null;
+  }
+
+  // 4. If loading is complete and user is NOT authenticated, show the landing page content
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-center p-4">
+      
+      <div className="mb-8 flex flex-col items-center">
+        {/* Using the next/image component for optimization (Image source is relative to /public) */}
+        <Image 
+          src="/community-info.jpg" 
+          alt="ACD Commerce Logo" 
+          width={160}  // Set the actual width of your logo
+          height={160} // Set the actual height of your logo
+          className="rounded-full" // Example class if you want a circular logo
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <h1 className="text-5xl font-extrabold text-gray-900 dark:text-gray-50 mt-4">
+          ACD Commerce
+        </h1>
+      </div>
+
+      <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-xl">
+        Your one-stop destination for the latest trends and quality products of Anyone Can Dance.
+      </p>
+
+      {/* Primary Call to Action */}
+      <Link href="/shop" passHref>
+        <Button 
+          size="lg" 
+          className="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transition-all duration-300 transform hover:scale-105 mb-6"
+        >
+          <ShoppingBag className="h-6 w-6 mr-3" />
+          Shop Now
+        </Button>
+      </Link>
+
+      {/* Authentication Links for Guest Users */}
+      <div className="flex space-x-4">
+        <Link href="/login" passHref>
+          <Button variant="link" className="text-lg text-primary dark:text-primary-foreground hover:underline">
+            Login
+          </Button>
+        </Link>
+        <Link href="/register" passHref>
+          <Button variant="link" className="text-lg text-primary dark:text-primary-foreground hover:underline">
+            Register
+          </Button>
+        </Link>
+      </div>
+      
     </div>
   );
 }

@@ -32,7 +32,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner"
 import { unwrapResult } from "@reduxjs/toolkit";
 import { Suspense } from "react";
-import { Description } from "@radix-ui/react-alert-dialog";
+
 
 const formSchema = z.object({
   otp: z.string().min(6, { message: "Your one-time password must be 6 characters." }),
@@ -67,7 +67,7 @@ function VerifyOtpForm() {
        toast.success("Verification Successful", {
       description: "You are now logged in.",
     });
-        router.push("/dashboard");
+        router.push("/shop");
   
       } catch (error: any) {
        

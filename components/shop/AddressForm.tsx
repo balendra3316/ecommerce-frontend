@@ -86,7 +86,11 @@ export default function AddressForm({ initialData, onSuccess }: AddressFormProps
       }
       onSuccess(); // Close the dialog/sheet
     } catch (error: any) {
-      toast.error(error.message || "Failed to save address.");
+    
+    
+  toast.error("Error saving address:", {
+    description: error,
+  });
     }
   };
 

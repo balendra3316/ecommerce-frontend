@@ -54,7 +54,7 @@ export default function Navbar() {
 
   const menuItems = [
     { name: 'Shop Home', href: '/shop' },
-    { name: 'Products', href: '/shop/products' },
+    
   ];
 
   const authMenu = (
@@ -74,10 +74,10 @@ export default function Navbar() {
           <Package className="mr-2 h-4 w-4" />
           My Orders
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => router.push('/shop/profile')}>
+        {/* <DropdownMenuItem onClick={() => router.push('/shop/profile')}>
           <User className="mr-2 h-4 w-4" />
           Profile
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
@@ -97,17 +97,17 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b bg-background">
       <div className="flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/shop" className="flex items-center space-x-2">
-          <Package className="h-6 w-6" />
-          <span className="font-bold text-lg">ACD Shop</span>
+          <img src="/logo acd.png" alt="ACD Shop Logo" className="h-12 w-12 object-contain" />
+          <span className="font-bold text-lg"> Shop</span>
         </Link>
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex space-x-6">
-          {menuItems.map((item) => (
+          {/* {menuItems.map((item) => (
             <Link key={item.name} href={item.href} className="text-sm font-medium transition-colors hover:text-primary">
               {item.name}
             </Link>
-          ))}
+          ))} */}
         </nav>
 
         {/* Right Side Icons/Buttons */}
@@ -130,7 +130,7 @@ export default function Navbar() {
           {isAuthenticated ? authMenu : unauthButtons}
 
           {/* Mobile Menu Toggle (Basic) */}
-          <Sheet>
+          {/* <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu className="h-5 w-5" />
@@ -149,7 +149,7 @@ export default function Navbar() {
                 ))}
               </nav>
             </SheetContent>
-          </Sheet>
+          </Sheet> */}
 
         </div>
       </div>

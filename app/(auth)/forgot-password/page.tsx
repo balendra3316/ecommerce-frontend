@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
       toast.success("Success", {
         description: "Password has been reset. You are now logged in.",
       });
-      router.push("/dashboard");
+      router.push("/shop");
     } catch (error: any) {
       toast.error("Error", {
         description: error.message || "An unexpected error occurred.",
