@@ -1,13 +1,12 @@
-// 
-
-
-
-
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
+// Path: app/layout.tsx
+// ... (existing imports)
 import { ReduxProvider } from "@/redux/provider";
 import { Toaster } from "sonner";
+import AuthSessionInitializer from "@/components/AuthSessionInitializer";
+import { Inter } from "next/font/google"; 
+
+import "./globals.css"; 
+
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,11 +21,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning> {/* Added for dark mode compatibility */}
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning>
+      <body className="">
         <ReduxProvider>
-          {children}
-          <Toaster position="top-center" richColors /> {/* <-- Use Sonner Toaster */}
+          {/* FIX: AuthSessionInitializer calls getMe() on initial load */}
+          <AuthSessionInitializer> 
+            {children}
+          </AuthSessionInitializer>
+          <Toaster position="top-center" richColors />
         </ReduxProvider>
       </body>
     </html>

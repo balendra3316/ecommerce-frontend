@@ -55,7 +55,7 @@ export default function LoginPage() {
       description: "Welcome back!",
     });
 
-            router.push("/dashboard");
+            router.push("/shop");
 
         } catch (error: any) {
            // toast({ title: "Login Failed", description: error.message, variant: "destructive" });

@@ -8,12 +8,8 @@ interface User {
   name: string;
   email: string;
   isVerified: boolean;
-  currentStreak:number
-  subscription: {
-    status: 'none' | 'active' | 'expired';
-    endDate?: Date;
-  };
-  // Add other user fields as needed
+  
+  
 }
 
 interface AuthState {
